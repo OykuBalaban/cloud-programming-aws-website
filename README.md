@@ -1,4 +1,4 @@
-# Cloud Programming portfolio (DLBSEPCP01_E) - Host a simple webpage on AWS
+# Cloud Programming portfolio (DLBSEPCP01_E) - Task 1: Host a simple webpage on AWS
 
 This repo contains the Terraform code for the architecture from my concept phase,
 "Global Edge, Multi-AZ Web Tier". It hosts a simple hello-world page on AWS in a way
@@ -57,7 +57,32 @@ aws configure
 
 Enter the access key, secret key, region (eu-north-1) and output format (json).
 
-## Deploy
+## Quick start (automated)
+
+The scripts folder does everything in one go. They check that Terraform and the
+AWS CLI are installed, ask for your e-mail, run init, validate and apply, and print
+the website address at the end.
+
+Windows (PowerShell):
+
+```
+.\scripts\deploy.ps1          # build everything
+.\scripts\test.ps1            # 8 checks: site up, nginx, CloudFront, cache, ALB blocked, 2 AZs
+.\scripts\destroy.ps1         # remove everything
+```
+
+Mac / Linux:
+
+```
+./scripts/deploy.sh
+./scripts/test.sh
+./scripts/destroy.sh
+```
+
+`deploy.ps1 -Waf` or `deploy.sh --waf` also enables AWS WAF. If PowerShell refuses to run
+the script, start it with `powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1`.
+
+## Deploy by hand
 
 1. Clone the repo and open a terminal in the folder.
 2. Create your settings file:
@@ -67,6 +92,7 @@ Enter the access key, secret key, region (eu-north-1) and output format (json).
    ```
 
    Put your e-mail in `alert_email`. Leave `enable_waf = false` for the first run.
+   This step is optional: without an e-mail the alarm is still created, just without a subscription.
 
 3. Run Terraform:
 
